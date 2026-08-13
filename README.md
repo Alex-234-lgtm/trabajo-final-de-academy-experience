@@ -171,3 +171,8 @@ Proyecto Academy Experience/
 │
 ├── index.html
 └── README.md
+## Enlace de despliegue
+
+La aplicación se encuentra desplegada mediante GitHub Pages:
+
+https://alex-234-lgtm.github.io/trabajo-final-de-academy-experience/

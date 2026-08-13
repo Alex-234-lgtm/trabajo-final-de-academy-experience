@@ -1,5 +1,5 @@
-/* ========================================= 
-   VARIABLES 
+/* =========================================
+   VARIABLES
 ========================================= */
 
 :root {
@@ -26,8 +26,8 @@
 }
 
 
-/* ========================================= 
-   ESTILOS GENERALES 
+/* =========================================
+   ESTILOS GENERALES
 ========================================= */
 
 * {
@@ -63,8 +63,8 @@ img {
 }
 
 
-/* ========================================= 
-   NAVEGACIÓN 
+/* =========================================
+   NAVEGACIÓN - FLEXBOX
 ========================================= */
 
 .header {
@@ -81,6 +81,7 @@ img {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
 }
 
 .logo {
@@ -92,6 +93,7 @@ img {
 .nav-links {
     display: flex;
     gap: 24px;
+    align-items: center;
 }
 
 .nav-links a {
@@ -103,8 +105,8 @@ img {
 }
 
 
-/* ========================================= 
-   BOTONES 
+/* =========================================
+   BOTONES
 ========================================= */
 
 .btn {
@@ -139,19 +141,24 @@ img {
 }
 
 
-/* ========================================= 
-   HERO 
+/* =========================================
+   HERO - FLEXBOX
 ========================================= */
 
 .hero {
     background: var(--surface);
-
     padding: 100px 24px;
 }
 
 .hero-content {
     max-width: 1200px;
     margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 16px;
 }
 
 .hero-label {
@@ -178,8 +185,8 @@ img {
 }
 
 
-/* ========================================= 
-   CURSOS 
+/* =========================================
+   CURSOS
 ========================================= */
 
 .courses {
@@ -204,25 +211,24 @@ img {
 }
 
 
-/* ========================================= 
-   TARJETAS 
+/* =========================================
+   TARJETAS - FLEXBOX + COLORES
 ========================================= */
 
 .cards {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
+    display: flex;
+    flex-wrap: wrap;
     gap: 24px;
 }
 
 .card {
+    flex: 1 1 300px;
+
     border: 1px solid var(--border);
 
     border-radius: var(--radius);
 
-    background: white;
+    background: #eff6ff;
 
     overflow: hidden;
 
@@ -231,16 +237,28 @@ img {
         box-shadow 0.2s ease;
 }
 
+/* Colores diferentes para cada tarjeta */
+
+.card:nth-child(2) {
+    background: #f0fdf4;
+}
+
+.card:nth-child(3) {
+    background: #fefce8;
+}
+
 .card:hover {
     transform: translateY(-5px);
 
     box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.08);
+        0 10px 25px rgba(0, 0, 0, 0.12);
 }
 
 .card img {
     width: 100%;
+
     aspect-ratio: 16 / 9;
+
     object-fit: cover;
 }
 
@@ -270,200 +288,140 @@ img {
 }
 
 
-/* ========================================= 
-   FORMULARIOS 
-========================================= */
-
-.contact {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 24px;
-}
-
-.contact-form {
-    background: var(--surface);
-
-    border: 1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    padding: 32px;
-}
-
-.form-group {
-    margin-bottom: 24px;
-}
-
-.form-group label {
-    display: block;
-
-    margin-bottom: 8px;
-
-    font-weight: bold;
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select {
-    width: 100%;
-
-    padding: 12px 14px;
-
-    border: 1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    font-family: var(--font);
-
-    font-size: 16px;
-
-    background: white;
-}
-
-.form-group textarea {
-    min-height: 150px;
-
-    resize: vertical;
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
-    border-color: var(--primary);
-}
-
-
-/* ========================================= 
-   ENCABEZADOS DE PÁGINA 
-========================================= */
-
-.page-header {
-    max-width: 1200px;
-
-    margin: 0 auto;
-
-    padding: 70px 24px 40px;
-}
-
-.page-header h1 {
-    font-size: 42px;
-
-    margin-bottom: 16px;
-}
-
-.page-header p {
-    color: var(--text-light);
-
-    max-width: 650px;
-}
-
-
-/* ========================================= 
-   ESTILOS ESPECÍFICOS 
-========================================= */
-
-/* Nosotros */
-
-.about {
-    max-width: 1200px;
-
-    margin: 0 auto;
-
-    padding: 24px;
-}
-
-.about-content {
-    max-width: 700px;
-}
-
-
-/* Login */
-
-.login {
-    max-width: 500px;
-
-    margin: 0 auto;
-
-    padding: 24px;
-}
-
-.login-form {
-    background: var(--surface);
-
-    border: 1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    padding: 32px;
-}
-
-
-/* ========================================= 
-   FOOTER 
+/* =========================================
+   FOOTER
 ========================================= */
 
 .footer {
-    padding: 32px 24px;
+    background: var(--text);
+    color: white;
 
     text-align: center;
 
-    background: var(--surface);
-
-    color: var(--text-light);
+    padding: 24px;
 }
 
 
-/* ========================================= 
-   ACCESIBILIDAD 
-========================================= */
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-    outline: 3px solid #f59e0b;
-
-    outline-offset: 3px;
-}
-
-
-/* ========================================= 
-   RESPONSIVE 
+/* =========================================
+   RESPONSIVE - TABLETS
 ========================================= */
 
 @media (max-width: 768px) {
 
+    /* NAVEGACIÓN */
+
     .navbar {
         flex-direction: column;
-
-        gap: 16px;
+        text-align: center;
     }
 
     .nav-links {
-        flex-wrap: wrap;
-
         justify-content: center;
+        flex-wrap: wrap;
     }
 
+
+    /* HERO */
+
     .hero {
-        padding: 60px 24px;
+        padding: 70px 24px;
+    }
+
+    .hero-content {
+        align-items: center;
+        text-align: center;
     }
 
     .hero h1 {
-        font-size: 40px;
+        font-size: 42px;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    /* CURSOS */
+
+    .courses {
+        padding: 60px 24px;
+    }
+
+    .section-header {
+        text-align: center;
     }
 
     .cards {
-        grid-template-columns: 1fr;
+        flex-direction: column;
     }
 
-    .page-header {
-        padding: 50px 24px 30px;
+    .card {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+
+    /* NAVBAR */
+
+    .navbar {
+        padding: 16px;
     }
 
-    .page-header h1 {
-        font-size: 34px;
+    .logo {
+        font-size: 18px;
     }
 
+    .nav-links {
+        gap: 16px;
+        font-size: 14px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+
+    /* CURSOS */
+
+    .courses {
+        padding: 50px 20px;
+    }
+
+    .section-header h2 {
+        font-size: 28px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+        font-size: 14px;
+    }
 }

@@ -2,12 +2,26 @@
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Iniciar sesión - Academy Experience</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <link rel="stylesheet" href="../css/styles.css">
+    <meta
+        name="description"
+        content="Inicio de sesión de Academy Experience"
+    >
+
+    <title>Iniciar sesión | Academy Experience</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/styles.css"
+    >
+
 </head>
 
 <body>
@@ -16,9 +30,15 @@
 
     <header class="header">
 
-        <nav class="navbar">
+        <nav
+            class="navbar"
+            aria-label="Navegación principal"
+        >
 
-            <a href="../index.html" class="logo">
+            <a
+                href="../index.html"
+                class="logo"
+            >
                 Academy Experience
             </a>
 
@@ -49,7 +69,10 @@
                 </li>
 
                 <li>
-                    <a href="login.html">
+                    <a
+                        href="login.html"
+                        aria-current="page"
+                    >
                         Iniciar sesión
                     </a>
                 </li>
@@ -61,7 +84,7 @@
     </header>
 
 
-    <!-- CONTENIDO -->
+    <!-- CONTENIDO PRINCIPAL -->
 
     <main>
 
@@ -69,12 +92,11 @@
 
             <div class="page-header">
 
-                <h1>
-                    Iniciar sesión
-                </h1>
+                <h1>Iniciar sesión</h1>
 
                 <p>
-                    Ingresa tus datos para acceder a Academy Experience.
+                    Ingresa tus datos para acceder a
+                    Academy Experience.
                 </p>
 
             </div>
@@ -82,7 +104,12 @@
 
             <!-- FORMULARIO DE LOGIN -->
 
-            <form class="login-form">
+           <form
+        class="login-form"
+          onsubmit="event.preventDefault(); alert('Datos validados correctamente. Esta es una demostración Front End.');"
+>
+
+                <!-- CORREO -->
 
                 <div class="form-group">
 
@@ -94,11 +121,15 @@
                         type="email"
                         id="correo"
                         name="correo"
+                        autocomplete="username"
                         required
+                        aria-required="true"
                     >
 
                 </div>
 
+
+                <!-- CONTRASEÑA -->
 
                 <div class="form-group">
 
@@ -110,11 +141,15 @@
                         type="password"
                         id="password"
                         name="password"
+                        autocomplete="current-password"
                         required
+                        aria-required="true"
                     >
 
                 </div>
 
+
+                <!-- BOTÓN -->
 
                 <button
                     type="submit"
